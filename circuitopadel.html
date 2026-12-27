@@ -76,9 +76,9 @@
   .meta { max-width: 1280px; margin: 10px auto 0; padding: 0 24px; color: var(--muted); font-size: 12px; }
 
   .filtros { max-width: 1280px; margin: 14px auto 4px; padding: 0 24px; display: flex; flex-direction: column; gap: 8px; }
-  .linha { display: flex; flex-wrap: wrap; gap: 6px; }
+  .linha { display: flex; flex-wrap: wrap; gap: 5px; }
   .chip { background: var(--surface); color: var(--text); border: 1px solid var(--line);
-    border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+    border-radius: 999px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
   .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 
   main { max-width: 1280px; margin: 16px auto 40px; padding: 0 24px;
@@ -177,6 +177,7 @@
       <button class="chip" data-valor="todos" aria-pressed="true">All</button>
       <button class="chip" data-valor="Promises" aria-pressed="false">Promises</button>
       <button class="chip" data-valor="CUPRA Tour" aria-pressed="false">CUPRA Tour</button>
+      <button class="chip" data-valor="BEYOND" aria-pressed="false">BEYOND</button>
       <button class="chip" data-valor="FPP Portugal" aria-pressed="false">FPP</button>
     </div>
     <div class="linha" id="f-categoria">
@@ -184,7 +185,6 @@
       <button class="chip" data-valor="MAIN" aria-pressed="false">MAIN</button>
       <button class="chip" data-valor="SENIORS" aria-pressed="false">SENIORS</button>
       <button class="chip" data-valor="JUNIOR" aria-pressed="false">JUNIOR</button>
-      <button class="chip" data-valor="BEYOND" aria-pressed="false">BEYOND</button>
     </div>
     <div class="linha" id="f-status">
       <button class="chip" data-valor="todos" aria-pressed="true">All</button>
@@ -593,6 +593,7 @@ function escapar(t) {
 // ---------- circuito e categoria ----------
 function circuitoDe(t) {
   const base = (t.circuito || "") + " " + (t.torneio || "");
+  if (/BEYOND/i.test(base)) return "BEYOND";
   if (!/FIP|PROMISE|CUPRA/i.test(base)) return t.circuito || "FPP Portugal";
   if (/PROMISE/i.test(base)) return "Promises";
   if (/CUPRA|BRONZE|SILVER|GOLD|PLATINUM|STAR|RISE|PROMOTION/i.test(base)) return "CUPRA Tour";
@@ -600,7 +601,6 @@ function circuitoDe(t) {
 }
 
 function categoriaDe(t) {
-  if ((t.categoria || "").toUpperCase() === "BEYOND") return "BEYOND"; // categoria própria da FIP
   const c = circuitoDe(t);
   if (c === "Promises") return "JUNIOR";
   if (c === "CUPRA Tour") return "MAIN";
