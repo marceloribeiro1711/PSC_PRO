@@ -1,8 +1,8 @@
-# Padel Coaching Pro (PSC PRO)
+# Padel Score and Coaching (PSC PRO)
 
 PWA de placar e coaching para padel: pontuação ao vivo, Histórico de jogos, Match Card, estatísticas, exportação (PDF e Excel) e Análise por IA.
 
-- **Versão atual:** 3.13.00 (ver `VERSION`)
+- **Versão atual:** 3.13.01 (ver `VERSION`)
 - **Publicação:** GitHub Pages, empacotado como TWA (PWABuilder)
 - **Repositório:** `marceloribeiro1711/PSC_PRO`
 
@@ -22,6 +22,7 @@ PWA de placar e coaching para padel: pontuação ao vivo, Histórico de jogos, M
 | `sw.js` | Service worker (cache offline) |
 | `manifest.json` | Manifest da PWA (`id`, `start_url` e `scope` apontam para a raiz do app) |
 | `logos/` | Logos de organizadores. **Não vai no pacote:** ficam só no repositório (ver seção própria) |
+| `icons/` | Ícones do app para a tela inicial e o manifest (72 a 512 px, maskable e apple-touch) |
 | `tutorial-court.jpg` | Figura usada no tutorial |
 | `VERSION` | Número da versão |
 | `_config.yml` | Configuração do GitHub Pages |
@@ -86,8 +87,8 @@ Ao subir a versão, atualize os quatro lugares abaixo, sempre com o mesmo númer
 
 1. `VERSION`
 2. `APP_VERSION` em `app.js`
-3. `CACHE_VERSION` em `sw.js` (formato `v3.13.00`)
-4. Rótulo `V 3.13.00` em `index.html` (`config-version-label`)
+3. `CACHE_VERSION` em `sw.js` (formato `v3.13.01`)
+4. Rótulo `V 3.13.01` em `index.html` (`config-version-label`)
 
 Ao acrescentar um arquivo novo ao app, inclua-o também na lista `PRECACHE_URLS` do `sw.js`, para que funcione sem internet.
 

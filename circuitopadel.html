@@ -98,13 +98,6 @@
   h2 { font-size: 14px; font-weight: 600; color: #cbd5e1; margin: 4px 0 0; line-height: 1.3; }
   .bandeira-card { font-size: 22px; line-height: 1; }
   .coluna-direita { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: 0 0 auto; }
-  .escolhas { display: flex; gap: 6px; }
-  .btn-escolha { background: transparent; color: #ffffff; border: 2px solid #ffffff; border-radius: 10px;
-    padding: 9px 14px; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
-    cursor: pointer; white-space: nowrap; box-sizing: border-box; line-height: 1.2; }
-  .btn-escolha:hover { filter: brightness(1.15); }
-  .btn-escolha.ativo { background: #16a34a; border-color: #16a34a; }   /* IN */
-  .btn-escolha.fora { background: #dc2626; border-color: #dc2626; }    /* OUT */
   .clube { color: #cbd5e1; font-size: 14px; font-weight: 600; }
   .local { color: var(--muted); font-size: 13px; }
 
@@ -147,21 +140,10 @@
   .largo { grid-column: 1 / -1; }
   .direita { text-align: right; }
 
-  .rodape { margin-top: auto; padding: 14px 18px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    border-top: 1px solid var(--line); margin-top: 16px; }
   .botao { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
     font-size: 13px; padding: 9px 14px; border-radius: 10px; }
   .botao:hover { filter: brightness(1.1); }
 
-  .alerta.pago { background: rgba(34,197,94,.10); color: #86efac; border: 1px solid rgba(34,197,94,.35); }
-  .alerta.pago .marca-ok { width: 20px; height: 20px; border-radius: 50%; background: var(--open); color: #04210f;
-    font-size: 12px; line-height: 20px; text-align: center; flex: 0 0 20px; font-weight: 800; }
-  .acoes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-  .botao-pagar { background: #dc2626; color: #ffffff; border: 2px solid #dc2626; border-radius: 10px; padding: 9px 14px;
-    font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; cursor: pointer;
-    box-sizing: border-box; line-height: 1.2; white-space: nowrap; }
-  .botao-pagar.pago { background: #16a34a; border-color: #16a34a; color: #ffffff; }
-  .botao-pagar:hover { filter: brightness(1.08); }
 
   .vazio-lista { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
   footer { max-width: 1280px; margin: 0 auto 30px; padding: 0 24px; color: var(--muted); font-size: 12px; }
@@ -202,6 +184,7 @@
       <button class="chip" data-valor="MAIN" aria-pressed="false">MAIN</button>
       <button class="chip" data-valor="SENIORS" aria-pressed="false">SENIORS</button>
       <button class="chip" data-valor="JUNIOR" aria-pressed="false">JUNIOR</button>
+      <button class="chip" data-valor="BEYOND" aria-pressed="false">BEYOND</button>
     </div>
     <div class="linha" id="f-status">
       <button class="chip" data-valor="todos" aria-pressed="true">All</button>
@@ -581,61 +564,9 @@ function formataDataHora(iso) {
   return `${d}-${m}-${a}${hora ? " " + hora.slice(0, 5) : ""}`;
 }
 
-// ---------- "Já paguei": controle local deste navegador (não vai para a planilha) ----------
-const CHAVE_PAGOS = "circuitopadel.pagos";
-let PAGOS = [];
-
-function carregarPagos() {
-  try {
-    const v = JSON.parse(localStorage.getItem(CHAVE_PAGOS) || "[]");
-    return Array.isArray(v) ? v : [];
-  } catch (e) { return []; }
-}
-
-function salvarPagos() {
-  try { localStorage.setItem(CHAVE_PAGOS, JSON.stringify(PAGOS)); } catch (e) { /* sem armazenamento */ }
-}
-
 // Identificador estável do torneio: link oficial, ou nome + início como reserva
 function idTorneio(t) {
   return t.link || `${t.torneio}|${t.inicio || ""}`;
-}
-
-// ---------- "I'm IN" / "I'm OUT": escolha local por torneio ----------
-const CHAVE_ESCOLHAS = "circuitopadel.escolhas";
-let ESCOLHAS = {};
-
-function carregarEscolhas() {
-  try {
-    const v = JSON.parse(localStorage.getItem(CHAVE_ESCOLHAS) || "{}");
-    return v && typeof v === "object" && !Array.isArray(v) ? v : {};
-  } catch (e) { return {}; }
-}
-
-function salvarEscolhas() {
-  try { localStorage.setItem(CHAVE_ESCOLHAS, JSON.stringify(ESCOLHAS)); } catch (e) { /* sem armazenamento */ }
-}
-
-// Um único botão: sem escolha -> IN (vermelho) -> IN (verde) -> OUT (vermelho) -> IN (verde) ...
-function definirEscolha(id, valor) {
-  ESCOLHAS[id] = valor;
-  // Ao ir para OUT, o PAID volta a NOT PAID (o botão PAID só existe com IN)
-  if (valor === "out") {
-    PAGOS = PAGOS.filter(x => x !== id);
-    salvarPagos();
-  }
-  salvarEscolhas();
-}
-
-// Depois da primeira escolha: IN (verde) <-> OUT (vermelho)
-function ciclarEscolha(id) {
-  const atual = ESCOLHAS[id] || null;
-  definirEscolha(id, atual === "in" ? "out" : "in");
-}
-
-function alternarPago(id) {
-  PAGOS = PAGOS.includes(id) ? PAGOS.filter(x => x !== id) : [...PAGOS, id];
-  salvarPagos();
 }
 
 // Rótulos de exibição (o código e os filtros continuam usando os valores originais)
@@ -669,6 +600,7 @@ function circuitoDe(t) {
 }
 
 function categoriaDe(t) {
+  if ((t.categoria || "").toUpperCase() === "BEYOND") return "BEYOND"; // categoria própria da FIP
   const c = circuitoDe(t);
   if (c === "Promises") return "JUNIOR";
   if (c === "CUPRA Tour") return "MAIN";
@@ -740,34 +672,9 @@ function campo(rotulo, valor, largo = false) {
 
 function cartao(t, st) {
   const id = idTorneio(t);
-  const emPagamento = st.chave === "pagamento";
-  const pago = emPagamento && PAGOS.includes(id);
-  const pagoMarcado = PAGOS.includes(id);
-  const destaque = pago ? "" : st.chave === "abertas" ? "destaque-open" : st.chave === "pagamento" ? "destaque-pay" : "";
-  const alerta = pago
-    ? `<div class="alerta pago"><span class="marca-ok">✓</span>Already paid</div>`
-    : blocoAlerta(st);
+  const destaque = st.chave === "abertas" ? "destaque-open" : st.chave === "pagamento" ? "destaque-pay" : "";
+  const alerta = blocoAlerta(st);
   const contagem = blocoContagem(st);
-  const escolha = ESCOLHAS[id] || null;
-  // Um único botão: "I’m IN" (vermelho, sem confirmar), verde quando IN, vermelho em "I’m OUT"
-  // Sem escolha: dois botões (IN e OUT). Depois da primeira escolha: um único botão que alterna.
-  let botoesEscolha;
-  if (!escolha) {
-    botoesEscolha = `<div class="escolhas">
-      <button class="btn-escolha neutro" type="button" data-id="${escapar(id)}" data-escolha="in">I’m IN</button>
-      <button class="btn-escolha neutro" type="button" data-id="${escapar(id)}" data-escolha="out">I’m OUT</button>
-    </div>`;
-  } else {
-    const rotuloEscolha = escolha === "out" ? "I’m OUT" : "I’m IN";
-    const classeEscolha = escolha === "in" ? "ativo" : "fora";
-    botoesEscolha = `<div class="escolhas">
-      <button class="btn-escolha ${classeEscolha}" type="button" data-id="${escapar(id)}">${rotuloEscolha}</button>
-    </div>`;
-  }
-  // PAID / NOT PAID aparece para IN e OUT, pois a FIP cobra direto no clube, às vezes no check-in
-  const botaoPagar = escolha === "in"
-    ? `<button class="botao-pagar ${pagoMarcado ? "pago" : ""}" type="button" data-id="${escapar(id)}" aria-pressed="${pagoMarcado}">${pagoMarcado ? "PAID" : "NOT PAID"}</button>`
-    : "";
   const inscricao = exibirPrazo(t.inscData, t.inscHora, t.fuso);
   const pagamento = exibirPrazo(t.pagData, t.pagHora, t.fuso);
   const pais = paisPorNome(t.pais);
@@ -804,10 +711,6 @@ function cartao(t, st) {
       ${campo("Category", rotuloCategoriaDetalhe(t))}
     </dl>
 
-    <div class="rodape">
-      <div class="acoes">${botaoPagar}</div>
-      <div class="acoes">${botoesEscolha}</div>
-    </div>
   </article>`;
 }
 
@@ -950,22 +853,6 @@ async function carregar() {
 }
 
 SELECAO_SALVA = carregarSelecao();
-PAGOS = carregarPagos();
-ESCOLHAS = carregarEscolhas();
-document.getElementById("lista").addEventListener("click", (e) => {
-  const botaoEscolha = e.target.closest(".btn-escolha");
-  if (botaoEscolha) {
-    if (botaoEscolha.dataset.escolha) definirEscolha(botaoEscolha.dataset.id, botaoEscolha.dataset.escolha);
-    else ciclarEscolha(botaoEscolha.dataset.id);
-    renderizar();
-    return;
-  }
-  const pagar = e.target.closest(".botao-pagar");
-  if (pagar) {
-    alternarPago(pagar.dataset.id);
-    renderizar();
-  }
-});
 document.getElementById("grade-paises").innerHTML = `<p class="lead">Loading…</p>`;
 ligarSplash();
 document.getElementById("btn-back").addEventListener("click", (e) => {

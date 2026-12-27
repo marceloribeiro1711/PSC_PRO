@@ -20,7 +20,7 @@
     // dentro do app. O gerador de Device ID abaixo é mantido: a Análise
     // por IA usa `_deviceId` para o rate-limit no Worker (ver worker.js).
     // ============================================================
-    const APP_VERSION = '3.13.00';
+    const APP_VERSION = '3.13.01';
 
     // ---- Device fingerprint (usado só para o rate-limit da IA) ----
     async function sha256hex(str) {
@@ -5628,7 +5628,7 @@
     const TUT_FIGURE_SVG = '<svg viewBox="0 0 1024 1536" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Suggested player positions"><image href="tutorial-court.jpg" x="0" y="0" width="1024" height="1536" preserveAspectRatio="none"/></svg>';
 
     const TUTORIAL_STEPS = [
-        { title: "Padel Coaching Pro Tutorial", subtitle: "Step by step to enjoy all the features", text: "Padel Coaching Pro supports your athlete's development, turning match data into insights for your coaching.", anchor: null, advance: 'next' },
+        { title: "Padel Score and Coaching Tutorial", subtitle: "Step by step to enjoy all the features", text: "Padel Score and Coaching supports your athlete's development, turning match data into insights for your coaching.", anchor: null, advance: 'next' },
         { text: "It generates stats that highlight where more training focus is needed.", anchor: null, advance: 'next' },
         { text: "Plus insights into mental performance and game strategy.", anchor: null, advance: 'next' },
         { text: "Suggested setup: place each player where they stand on court, as seen from behind the Glass Wall. Change Sides flips the layout at any time.", anchor: null, figure: true, advance: 'next' },
@@ -5647,7 +5647,7 @@
         { text: "Hold any value for a moment to decrease it.", anchor: '.pts-box[data-team="1"]', ring: true, low: true, advance: 'action', actionTargets: ['.pts-box[data-team="1"]'], actionEvent: ['padel:hold-decrement'] },
         { title: "Change Sides", text: "At the end of a game, tap Change Sides whenever you want to switch sides, then tap Yes.", anchor: '#switch-sides-btn', ring: true, low: true, advance: 'action', actionTargets: ['#sw-overlay .ng-confirm'], actionEvent: ['click'] },
         { text: "Tap Change Sides again and Yes to undo the switch, until the first point after the change.", anchor: '#switch-sides-btn', ring: true, low: true, advance: 'action', actionTargets: ['#sw-overlay .ng-confirm'], actionEvent: ['click'] },
-        { title: "Tutorial complete", text: "Enjoy Padel Coaching Pro, and make the most of the app!", anchor: null, advance: 'next', nextLabel: 'Got it' },
+        { title: "Tutorial complete", text: "Enjoy Padel Score and Coaching, and make the most of the app!", anchor: null, advance: 'next', nextLabel: 'Got it' },
     ];
 
     // "Skip step" no passo NEW GAME: os passos seguintes (escolher o sacador, marcar pontos) precisam
